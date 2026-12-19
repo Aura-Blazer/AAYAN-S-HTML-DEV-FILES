@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>My Weather App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>My Weather App</h1>
+        <p>Simple HTML &amp; CSS Weather Forecast</p>
+    </header>
+
+    <div class="container">
+        <!-- Today's Weather -->
+        <div class="weather-card">
+            <h2>Today's Weather</h2>
+            <div class="weather-icon" id="weather-icon">⏳</div>
+            <p class="temp" id="temperature">--°C</p>
+            <p class="details">City: Lancing</p>
+            <p class="details" id="condition">Condition: Loading...</p>
+            <p class="details" id="humidity">Humidity: --%</p>
+            <p class="details" id="feels-like">Feels Like: --°C</p>
+            <p class="details" id="wind-speed">Wind Speed: -- km/h</p>
+        </div>
+
+        <!-- 5 Day Forecast -->
+        <div class="forecast-section">
+            <h2>Next 5 Days</h2>
+            <div class="forecast-grid" id="forecast-grid"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Weather Dashboard Project | Made with HTML &amp; CSS</p>
+    </footer>
+
+    <script>
+        const apiUrl = "https://api.open-meteo.com/v1/forecast?latitude=50.8315&longitude=-0.3218&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,rain,showers,snowfall,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max&timezone=Europe%2FLondon&forecast_days=6";
+
+        function getWeatherInfo(code, isDay = 1) {
+            if (code === 0) return { label: "Clear Sky", icon: isDay ? "☀️" : "🌙" };
+            if (code <= 3) return { label: "Partly Cloudy", icon: "⛅" };
+            if (code <= 48) return { label: "Foggy", icon: "🌫️" };
+            if (code <= 67 || (code >= 80 && code <= 82)) return { label: "Rainy", icon: "🌧️" };
+            if (code <= 77 || (code >= 85 && code <= 86)) return { label: "Snowy", icon: "❄️" };
+            if (code >= 95) return { label: "Thunderstorm", icon: "⛈️" };
+            return { label: "Cloudy", icon: "☁️" };
+        }
+
+        fetch(apiUrl)
+            .then(response => response.json())
+            .then(data => {
+                const current = data.current;
+                const todayWeather = getWeatherInfo(current.weather_code, current.is_day);
+
+                document.getElementById("weather-icon").textContent = todayWeather.icon;
+                document.getElementById("temperature").textContent = `${Math.round(current.temperature_2m)}°C`;
+                document.getElementById("condition").textContent = `Condition: ${todayWeather.label}`;
+                document.getElementById("humidity").textContent = `Humidity: ${current.relative_humidity_2m}%`;
+                document.getElementById("feels-like").textContent = `Feels Like: ${Math.round(current.apparent_temperature)}°C`;
+                document.getElementById("wind-speed").textContent = `Wind Speed: ${current.wind_speed_10m} km/h`;
+
+                const forecastGrid = document.getElementById("forecast-grid");
+                forecastGrid.innerHTML = "";
+
+                for (let i = 1; i <= 5; i++) {
+                    const dateStr = data.daily.time[i];
+                    const maxTemp = Math.round(data.daily.temperature_2m_max[i]);
+                    const dayWeather = getWeatherInfo(data.daily.weather_code[i], 1);
+                    const dayName = new Date(dateStr + "T00:00:00").toLocaleDateString("en-GB", { weekday: "short" });
+
+                    const card = document.createElement("div");
+                    card.className = "day-card";
+                    card.innerHTML = `
+            <h3>${dayName}</h3>
+            <div class="day-icon">${dayWeather.icon}</div>
+            <p>${maxTemp}°C</p>
+            <p>${dayWeather.label}</p>
+          `;
+                    forecastGrid.appendChild(card);
+                }
+            })
+            .catch(error => {
+                console.error("Error fetching weather:", error);
+                document.getElementById("condition").textContent = "Condition: Failed to load weather";
+            });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+        <title>WEATHER</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background-color: #87ceeb;
+            background-image: linear-gradient(to bottom, purple, coral);
+            background-size: 40px 40px;
+            background-repeat: repeat;
+            background-position: top center;
+            background-attachment: fixed;
+            color: white;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 36px;
+            color: white;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #f0f8ff;
+        }
+
+        .weather-card {
+            width: 400px;
+            border: 3px solid rgb(255, 0, 0);
+            border-radius: 20px;
+            background-image: linear-gradient(to bottom right, purple, coral);
+        }
+
+        .weather-icon {
+            font-size: 70px;
+            animation: floatCloud 3s infinite alternate;
+        }
+
+        #temperature {
+            font-size: 48px;
+            font-weight: bold;
+            color: #ff0000;
+        }
+
+        .details {
+            font-size: 18px;
+            color: rgb(184, 19, 19);
+        }
+
+        .forecast-section {
+            width: 600px;
+            border: 3px solid white;
+            border-radius: 15px;
+            background-image: linear-gradient(to bottom right, purple, coral);
+            color: #003366;
+        }
+
+        .forecast-title {
+            color: #cb5d0d;
+        }
+
+        .day {
+            border: 2px solid #4682b4;
+            font-size: 17px;
+            color: #003366;
+        }
+
+        h2,
+        h3 {
+            color: white;
+        }
+        @keyframes floatCloud {
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(20px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>WEATHER</h1>
+
+    <p class="subtitle">
+        Check today's weather and plan your day better.
+    </p>
+
+    <div class="weather-card">
+        <h2>Today's Weather</h2>
+
+        <div class="weather-icon">Cloud</div>
+
+        <p id="temperature">-12234612532°C</p>
+
+      <center>  <p class="details">City: Somewhere on jupiter</p>
+        <p class="details">Condition: no oxygen</p>
+        <p class="details">Humidity: 0%</p>
+        <p class="details">Wind Speed: 37482 km/h</p>
+    </div> </center>
+
+    <h2>Weekly Forecast</h2>
+
+    <div class="forecast-section">
+        <h3 class="forecast-title">Next 5 Days</h3>
+
+        <p class="day">Monday: blizzard - -62°C</p>
+        <p class="day">Tuesday: blizzard - -58°C</p>
+        <p class="day">Wednesday: blizzard - -60°C</p>
+        <p class="day">Thursday: blizzard - -55°C</p>
+        <p class="day">Friday: blizzard - -50°C</p>
+    </div>
+<a href="https://www.google.com/search?q=weather&rlz=1C1PNBB_enGB1003GB1003&oq=weather&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTINCAEQABiRAhiABBiKBTINCAIQABiRAhiABBiKBTINCAMQABiRAhiABBiKBTINCAQQABiRAhiABBiKBTINCAUQABiRAhiABBiKBTIUCAYQABgKGAsYgwEYsQMYyQMYgAQyGAgHEAAYChiDARiSAxixAxiABBiKBRiNBjINCAgQABiSAxiABBiKBTIOCAkQABgKGAsYsQMYgATSAQgyNTA3ajBqN6gCALACAA&sourceid=chrome&source=chrome.ob&ie=UTF-8&dlnr=1&ved=2ahUKEwiN-JPT3YmYAxVSS_EDHdVyOkoQl6ENegQIERAG" target="_blank">Check Full Forecast</a>
+</body>
+
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Book Donation Form</title>
+</head>
+
+<body>
+    <h1>Welcome to the Book Donation Form</h1>
+    <p>Please fill out the form below to donate your book.</p>
+    <hr>
+
+<h1>Book Donation Form</h1>
+
+<form>
+
+    <fieldset>
+        <legend>Donor Details</legend>
+
+        <label>Your Name</label><br>
+        <input type="text"><br>
+
+        <label>Donor ID</label><br>
+        <input type="password"><br>
+
+        <label>Donation Date</label><br>
+        <input type="date"><br>
+    </fieldset>
+
+    <fieldset>
+        <legend>Book Details</legend>
+
+        <label>Book Category</label><br>
+        <select>
+            <option>Fiction</option>
+            <option>Science</option>
+            <option>History</option>
+            <option>Education</option>
+        </select><br>
+
+        <label>Book Condition</label><br>
+        <input type="radio" name="condition" value="Like New"> Like New<br>
+        <input type="radio" name="condition" value="Good"> Good<br>
+        <input type="radio" name="condition" value="Used"> Used<br>
+
+        <label>Title or Notes</label><br>
+        <textarea rows="3" cols="35"></textarea><br>
+    </fieldset>
+
+    <fieldset>
+        <legend>Drop-Off Day</legend>
+
+        <input type="checkbox" value="Monday"> Monday<br>
+        <input type="checkbox" value="Wednesday"> Wednesday<br>
+        <input type="checkbox" value="Friday"> Friday<br>
+    </fieldset>
+
+    <input type="submit" value="Donate My Book">
+
+</form>

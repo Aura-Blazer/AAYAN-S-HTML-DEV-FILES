@@ -1,0 +1,19 @@
+body{
+    background-image: linear-gradient(to bottom, coral, purple);
+    border: radius 16px;
+}
+
+#container {
+    background-color: linear-gradient(to bottom, coral, purple);
+}
+#table-container {
+    background-color: linear-gradient(to bottom, coral, purple);
+}
+
+#current-grid {
+    background-color: linear-gradient(to bottom, coral, purple);
+}
+
+#card-title {
+    background-color: linear-gradient(to bottom, coral, purple);
+}
